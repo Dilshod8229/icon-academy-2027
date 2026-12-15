@@ -1,0 +1,2607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>План ICON ACADEMY на 2027 год</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      /* Фирменная палитра ICON ACADEMY и мягкие нейтральные тона */
+      --brand-navy: #03108C;
+      --brand-navy-dark: #020A5E;
+      --brand-navy-mid: #1626B8;
+      --brand-navy-soft: #EEF0FC;
+      --brand-orange: #F55606;
+      --brand-orange-dark: #D14700;
+      --brand-orange-glow: rgba(245, 86, 6, 0.28);
+      --brand-navy-glow: rgba(3, 16, 140, 0.22);
+      --brand-orange-soft: #FFF2EB;
+
+      --bg-page: #F6F7FA;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #FAFBFE;
+      --bg-hover: #F0F2FA;
+
+      --text-main: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --border: #E2E6F0;
+      --border-strong: #CBD2E3;
+
+      --status-plan-bg: #EEF0FC;
+      --status-plan-text: #03108C;
+      --status-work-bg: #FFF2EB;
+      --status-work-text: #B83E00;
+      --status-done-bg: #DCFCE7;
+      --status-done-text: #166534;
+
+      --priority-bg: #FFF2EB;
+      --priority-text: #D14700;
+
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 8px rgba(3, 16, 140, 0.05);
+      --shadow-md: 0 14px 36px rgba(3, 16, 140, 0.16);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Безопасные отступы для телефонов с вырезами и домашней панелью */
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      touch-action: manipulation;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(3, 16, 140, 0.06) 0%, transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(245, 86, 6, 0.07) 0%, transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(3, 16, 140, 0.04) 0%, transparent 48%);
+      color: var(--text-main);
+      line-height: 1.5;
+      font-size: 16px;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* Полноэкранный canvas для конфетти и праздничных спецэффектов */
+    #effectsCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1600;
+    }
+
+    /* Верхняя полоса прокрутки и прогресса выполнения */
+    .top-progress-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding-top: var(--safe-top);
+      z-index: 1200;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(203, 210, 227, 0.6);
+    }
+
+    .scroll-progress-track {
+      height: 3px;
+      width: 100%;
+      background: rgba(3, 16, 140, 0.08);
+      overflow: hidden;
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brand-navy) 0%, var(--brand-orange) 100%);
+      transition: width 0.12s linear;
+      box-shadow: 0 0 10px var(--brand-orange-glow);
+    }
+
+    .completion-strip {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 6px calc(14px + var(--safe-right)) 6px calc(14px + var(--safe-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .progress-meters {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 220px;
+      justify-content: flex-end;
+    }
+
+    .meter-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .meter-track {
+      width: 86px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--brand-navy-soft);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .meter-fill-month {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--brand-navy) 0%, var(--brand-orange) 100%);
+      transition: width 0.55s var(--ease-spring);
+    }
+
+    .meter-fill-year {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--brand-orange) 0%, #16A34A 100%);
+      transition: width 0.55s var(--ease-spring);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: calc(56px + var(--safe-top)) calc(14px + var(--safe-right)) calc(76px + var(--safe-bottom)) calc(14px + var(--safe-left));
+    }
+
+    /* Шапка приложения */
+    header {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--brand-navy);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      animation: cardEnter 0.55s var(--ease-spring) both;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: -65px;
+      right: -65px;
+      width: 190px;
+      height: 190px;
+      background: radial-gradient(circle, rgba(245, 86, 6, 0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .logo-wrap {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 6px 12px;
+      transition: transform 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-spring), border-color 0.3s ease;
+    }
+
+    .logo-wrap:hover {
+      transform: translateY(-2px) scale(1.02);
+      border-color: rgba(245, 86, 6, 0.45);
+      box-shadow: 0 8px 22px var(--brand-navy-glow);
+    }
+
+    .logo-svg {
+      display: block;
+      height: 46px;
+      width: auto;
+    }
+
+    .logo-ring-spin {
+      transform-origin: 55px 55px;
+      transition: transform 0.8s var(--ease-spring);
+    }
+
+    .logo-wrap:hover .logo-ring-spin {
+      transform: rotate(90deg);
+    }
+
+    .logo-core-pulse {
+      transform-origin: 55px 55px;
+      animation: coreBreath 3.2s ease-in-out infinite;
+    }
+
+    @keyframes coreBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--brand-navy);
+    }
+
+    .subtitle {
+      margin: 3px 0 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Кнопки с ripple и shimmer-спецэффектами */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      min-width: 44px;
+      user-select: none;
+      touch-action: manipulation;
+      overflow: hidden;
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--brand-navy);
+      background: var(--bg-hover);
+      box-shadow: 0 6px 16px var(--brand-navy-glow);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-navy-mid) 100%);
+      color: #FFFFFF;
+      border-color: var(--brand-navy);
+      box-shadow: 0 4px 12px var(--brand-navy-glow);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, var(--brand-navy-mid) 0%, var(--brand-navy) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px var(--brand-navy-glow);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--brand-orange) 0%, var(--brand-orange-dark) 100%);
+      color: #FFFFFF;
+      border-color: var(--brand-orange);
+      box-shadow: 0 4px 14px var(--brand-orange-glow);
+    }
+
+    .btn-accent::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+      transform: skewX(-22deg);
+      animation: btnShimmer 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes btnShimmer {
+      0%, 72% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      background: linear-gradient(135deg, #FF6719 0%, var(--brand-orange) 100%);
+      color: #FFFFFF;
+      border-color: var(--brand-orange-dark);
+      box-shadow: 0 8px 22px var(--brand-orange-glow);
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 13px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Элемент ripple при нажатии кнопки */
+    .ripple-wave {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      transform: scale(0);
+      pointer-events: none;
+      animation: rippleExpand 0.58s ease-out forwards;
+    }
+
+    .btn:not(.btn-primary):not(.btn-accent) .ripple-wave {
+      background: rgba(3, 16, 140, 0.16);
+    }
+
+    @keyframes rippleExpand {
+      to {
+        transform: scale(3.4);
+        opacity: 0;
+      }
+    }
+
+    .save-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      transition: all 0.3s var(--ease-spring);
+    }
+
+    .save-indicator.pulse-saved {
+      color: var(--brand-navy);
+      background: var(--brand-navy-soft);
+      border-color: rgba(3, 16, 140, 0.28);
+      box-shadow: 0 0 16px var(--brand-navy-glow);
+      transform: scale(1.02);
+    }
+
+    /* Навигация по месяцам */
+    .months-nav {
+      position: relative;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 4px 20px 12px;
+      margin: 0 -4px 12px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 20px, #000 calc(100% - 20px), transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 20px, #000 calc(100% - 20px), transparent 100%);
+    }
+
+    .months-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .month-tab {
+      flex: 0 0 auto;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      touch-action: manipulation;
+      transition: transform 0.28s var(--ease-spring), background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.28s ease;
+    }
+
+    .month-tab:hover:not(.active) {
+      transform: translateY(-2px);
+      border-color: var(--brand-navy);
+      color: var(--brand-navy);
+      background: var(--brand-navy-soft);
+    }
+
+    .month-tab.active {
+      background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-navy-mid) 100%);
+      color: #FFFFFF;
+      border-color: var(--brand-navy);
+      box-shadow: 0 6px 18px var(--brand-navy-glow);
+      transform: translateY(-1px);
+    }
+
+    /* Ключевые анимации появления */
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes staggerSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .month-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      animation: cardEnter 0.45s var(--ease-spring) both;
+    }
+
+    .stagger-item {
+      opacity: 0;
+      animation: staggerSlideIn 0.42s var(--ease-spring) forwards;
+      animation-delay: calc(var(--i, 0) * 55ms);
+    }
+
+    .month-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .month-title-group h2 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--brand-navy);
+    }
+
+    .focus-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--brand-navy-soft);
+      color: var(--brand-navy);
+      transition: transform 0.2s var(--ease-spring);
+    }
+
+    .badge:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Спецэффект свечения и пульсации на приоритетных задачах */
+    .badge-priority {
+      position: relative;
+      overflow: hidden;
+      background: var(--priority-bg);
+      color: var(--priority-text);
+      border: 1px solid rgba(245, 86, 6, 0.28);
+      animation: priorityGlow 2.4s ease-in-out infinite;
+    }
+
+    .badge-priority::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+      transform: skewX(-20deg);
+      animation: badgeShimmer 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes badgeShimmer {
+      0%, 70% { left: -130%; }
+      100% { left: 160%; }
+    }
+
+    .priority-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand-orange);
+      box-shadow: 0 0 6px var(--brand-orange);
+      animation: dotPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes priorityGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(245, 86, 6, 0); }
+      50% { box-shadow: 0 0 12px rgba(245, 86, 6, 0.24); }
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.65; }
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 768px) {
+      .info-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .info-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      transition: transform 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-spring), border-color 0.25s ease;
+    }
+
+    .info-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(3, 16, 140, 0.07);
+    }
+
+    .info-box-event {
+      border-left: 4px solid var(--brand-orange);
+    }
+
+    .info-box-event:hover {
+      border-color: rgba(245, 86, 6, 0.45);
+      border-left-color: var(--brand-orange);
+      box-shadow: 0 8px 24px var(--brand-orange-glow);
+    }
+
+    .info-box-edu {
+      border-left: 4px solid var(--brand-navy);
+    }
+
+    .info-box-edu:hover {
+      border-color: rgba(3, 16, 140, 0.35);
+      border-left-color: var(--brand-navy);
+    }
+
+    .info-box-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Шрифт минимум 16px во всех полях ввода, чтобы iOS Safari не делал авто-зум */
+    .editable-field {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.45;
+      transition: border-color 0.2s ease, box-shadow 0.25s var(--ease-spring);
+    }
+
+    .editable-field:focus {
+      outline: none;
+      border-color: var(--brand-navy);
+      box-shadow: 0 0 0 3px rgba(3, 16, 140, 0.12);
+    }
+
+    .event-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .event-meta span {
+      background: var(--bg-card);
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s ease;
+    }
+
+    .event-meta span:hover {
+      transform: translateY(-1px);
+      border-color: var(--brand-orange);
+    }
+
+    .tasks-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+
+    .tasks-header h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--brand-navy);
+    }
+
+    .hint-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+    }
+
+    .tasks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 15px 17px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      touch-action: manipulation;
+      transition: transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-spring), border-color 0.25s ease, background-color 0.2s ease;
+    }
+
+    .task-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 3.5px;
+      border-radius: 0 4px 4px 0;
+      background: transparent;
+      transition: background-color 0.25s ease;
+    }
+
+    .task-card:hover {
+      transform: translateY(-3px);
+      background: var(--bg-subtle);
+      border-color: var(--brand-navy);
+      box-shadow: 0 10px 24px rgba(3, 16, 140, 0.1);
+    }
+
+    .task-card:hover::before {
+      background: linear-gradient(180deg, var(--brand-navy) 0%, var(--brand-orange) 100%);
+    }
+
+    .task-card:active {
+      transform: translateY(-1px) scale(0.992);
+    }
+
+    .task-card.is-done {
+      border-color: rgba(22, 163, 74, 0.38);
+      background: linear-gradient(90deg, rgba(220, 252, 231, 0.26) 0%, #FFFFFF 38%);
+    }
+
+    .task-card.celebrate-done {
+      animation: taskCompletePop 0.72s var(--ease-spring);
+      box-shadow: 0 0 28px rgba(22, 163, 74, 0.35);
+    }
+
+    @keyframes taskCompletePop {
+      0% { transform: scale(0.97); }
+      45% { transform: scale(1.022); }
+      100% { transform: scale(1); }
+    }
+
+    .task-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .task-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .task-arrow {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brand-navy);
+      white-space: nowrap;
+      padding: 4px 9px;
+      background: var(--brand-navy-soft);
+      border-radius: 7px;
+      transition: transform 0.25s var(--ease-spring), background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .task-card:hover .task-arrow {
+      background: var(--brand-orange-soft);
+      color: var(--brand-orange-dark);
+      transform: translateX(3px);
+    }
+
+    .task-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-planned {
+      background: var(--status-plan-bg);
+      color: var(--status-plan-text);
+    }
+
+    /* Пульсирующий индикатор для «В работе» */
+    .status-progress {
+      background: var(--status-work-bg);
+      color: var(--status-work-text);
+      box-shadow: 0 0 12px rgba(245, 86, 6, 0.16);
+    }
+
+    .status-progress::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-orange);
+      animation: dotPulse 1.4s ease-in-out infinite;
+    }
+
+    /* Пульсирующий ореол для «Выполнено» */
+    .status-done {
+      background: var(--status-done-bg);
+      color: var(--status-done-text);
+      box-shadow: 0 0 12px rgba(22, 163, 74, 0.18);
+    }
+
+    .status-done::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #16A34A;
+      animation: donePulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes donePulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+
+    /* Модальные окна */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      padding: calc(12px + var(--safe-top)) calc(12px + var(--safe-right)) calc(12px + var(--safe-bottom)) calc(12px + var(--safe-left));
+      background: rgba(3, 16, 140, 0.3);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      opacity: 0;
+      visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      transition: opacity 0.28s ease, backdrop-filter 0.32s ease, visibility 0.28s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+    }
+
+    .modal-window {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 720px;
+      max-height: 90dvh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transform: scale(0.93) translateY(14px);
+      opacity: 0;
+      transition: transform 0.34s var(--ease-spring), opacity 0.26s ease;
+    }
+
+    .modal-backdrop.open .modal-window {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    .modal-window.wide {
+      max-width: 980px;
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      border-top: 3px solid var(--brand-orange);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-subtle);
+      flex-shrink: 0;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--brand-navy);
+    }
+
+    .modal-close {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+      touch-action: manipulation;
+      transition: transform 0.25s var(--ease-spring), background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      transform: rotate(90deg);
+      background: var(--brand-orange-soft);
+      color: var(--brand-orange-dark);
+      border-color: var(--brand-orange);
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1 1 auto;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--text-main);
+      background: var(--bg-card);
+      line-height: 1.45;
+      transition: border-color 0.2s ease, box-shadow 0.25s var(--ease-spring);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--brand-navy);
+      box-shadow: 0 0 0 3px rgba(3, 16, 140, 0.12);
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-subtle);
+      flex-shrink: 0;
+    }
+
+    .annual-summary-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .summary-stat {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--brand-navy);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      transition: transform 0.25s var(--ease-spring), box-shadow 0.25s var(--ease-spring);
+    }
+
+    .summary-stat:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(3, 16, 140, 0.08);
+    }
+
+    .summary-stat.accent-stat {
+      border-top-color: var(--brand-orange);
+    }
+
+    .summary-stat-value {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--brand-navy);
+    }
+
+    .summary-stat.accent-stat .summary-stat-value {
+      color: var(--brand-orange-dark);
+    }
+
+    .summary-stat-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .annual-month-block {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      background: var(--bg-card);
+      transition: transform 0.25s var(--ease-spring), border-color 0.25s ease, box-shadow 0.25s var(--ease-spring);
+    }
+
+    .annual-month-block:hover {
+      transform: translateY(-2px);
+      border-color: rgba(3, 16, 140, 0.3);
+      box-shadow: 0 8px 20px rgba(3, 16, 140, 0.07);
+    }
+
+    .annual-month-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .annual-month-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--brand-navy);
+    }
+
+    .annual-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .annual-list li {
+      margin-bottom: 5px;
+    }
+
+    .btn-danger {
+      color: #B91C1C;
+      border-color: #FECACA;
+      background: #FEF2F2;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #FEE2E2;
+      border-color: #F87171;
+      color: #991B1B;
+    }
+
+    /* Встроенная панель подтверждения внутри интерфейса */
+    .inline-confirm-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-orange-soft);
+      border: 1px solid rgba(245, 86, 6, 0.35);
+      color: var(--brand-orange-dark);
+      font-size: 13.5px;
+      font-weight: 600;
+      animation: staggerSlideIn 0.25s var(--ease-spring) both;
+    }
+
+    .inline-confirm-bar.visible {
+      display: flex;
+    }
+
+    /* Экономный режим анимаций по системной настройке и на малых экранах */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .stagger-item {
+        opacity: 1;
+      }
+      #effectsCanvas {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .btn-accent::after,
+      .badge-priority::after {
+        animation: none;
+        display: none;
+      }
+      .meter-track {
+        width: 64px;
+      }
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: calc(10px + var(--safe-top)) calc(8px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(8px + var(--safe-left));
+      }
+      .modal-window,
+      .modal-window.wide {
+        max-height: 90dvh;
+        border-radius: 18px 18px 14px 14px;
+        transform: translateY(28px) scale(0.98);
+      }
+      .modal-backdrop.open .modal-window {
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 18px; }
+      .subtitle { font-size: 13px; }
+      .logo-svg { height: 38px; }
+      .month-card { padding: 14px; }
+      .toolbar { width: 100%; }
+      .toolbar .btn { flex: 1 1 auto; }
+      .progress-meters { justify-content: flex-start; gap: 10px; }
+    }
+
+    @media (max-width: 360px) {
+      .brand-block { gap: 10px; }
+      .logo-wrap { padding: 5px 8px; }
+      .logo-svg { height: 34px; }
+      h1 { font-size: 16.5px; }
+      .btn { padding: 9px 11px; font-size: 13px; }
+    }
+
+    @media (max-height: 500px) and (orientation: landscape) {
+      .container {
+        padding-top: calc(46px + var(--safe-top));
+        padding-bottom: calc(36px + var(--safe-bottom));
+      }
+      header { padding: 12px 14px; margin-bottom: 10px; }
+      .modal-window { max-height: 92dvh; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Canvas для конфетти и праздничных всплесков -->
+<canvas id="effectsCanvas" aria-hidden="true"></canvas>
+
+<!-- Верхняя полоса прокрутки и прогресса выполнения -->
+<div class="top-progress-wrapper" aria-hidden="true">
+  <div class="scroll-progress-track">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+  <div class="completion-strip">
+    <span id="completionSummaryText">Год: 0/0 (0%) · Месяц: 0/0 (0%)</span>
+    <div class="progress-meters">
+      <div class="meter-group" title="Прогресс выбранного месяца">
+        <span>Месяц</span>
+        <div class="meter-track">
+          <div class="meter-fill-month" id="monthProgressFill"></div>
+        </div>
+      </div>
+      <div class="meter-group" title="Прогресс всего 2027 года">
+        <span>Год</span>
+        <div class="meter-track">
+          <div class="meter-fill-year" id="yearProgressFill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <header>
+    <div class="header-top">
+      <div class="brand-block">
+        <div class="logo-wrap" aria-label="ICON ACADEMY">
+          <svg class="logo-svg" viewBox="0 0 360 110" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Логотип ICON ACADEMY">
+            <g class="logo-ring-spin">
+              <path d="M55 14C32.3563 14 14 32.3563 14 55C14 77.6437 32.3563 96 55 96C77.6437 96 96 77.6437 96 55C96 39.2 87.1 25.4 74 18.6L64.5 28.1L56.5 20.1L67.8 8.8C63.8 10.6 59.5 14 55 14Z" fill="#03108C"/>
+              <path d="M55 28C40.0883 28 28 40.0883 28 55C28 69.9117 40.0883 82 55 82C69.9117 82 82 69.9117 82 55C82 46.7 78.2 39.3 72.3 34.4L63.5 25.6C73.8 31.1 82 42.1 82 55C82 69.9 69.9 82 55 82C40.1 82 28 69.9 28 55C28 40.1 40.1 28 55 28Z" fill="#03108C"/>
+              <circle cx="51" cy="21" r="3.5" fill="#FFFFFF"/>
+              <path d="M55 14L72 31L66 37L55 26L44 37L38 31L55 14Z" fill="#FFFFFF"/>
+            </g>
+            <g class="logo-core-pulse">
+              <circle cx="55" cy="55" r="19" fill="#F55606"/>
+              <circle cx="66" cy="66" r="5" fill="#FFFFFF"/>
+            </g>
+            <text x="114" y="58" fill="#03108C" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="44" font-weight="900" letter-spacing="1">ICON</text>
+            <text x="116" y="88" fill="#F55606" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="3.5">ACADEMY</text>
+          </svg>
+        </div>
+        <div>
+          <h1>План ICON ACADEMY на 2027 год</h1>
+          <p class="subtitle">Нажмите на задачу, чтобы открыть подробное описание и отредактировать её</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="btn btn-primary" onclick="openAnnualModal()">📅 Подробный годовой план</button>
+        <button type="button" class="btn btn-accent" onclick="downloadHtmlFile()">💾 Скачать файл</button>
+        <button type="button" class="btn" id="resetBtn" onclick="requestResetPlan()">↺ Сбросить</button>
+      </div>
+    </div>
+
+    <div class="inline-confirm-bar" id="resetConfirmBar" role="region" aria-label="Подтверждение сброса плана">
+      <span>Вернуть исходный текст плана ICON ACADEMY на 2027 год? Все локальные правки будут сброшены.</span>
+      <div style="display: flex; gap: 8px;">
+        <button type="button" class="btn btn-sm" onclick="cancelResetPlan()">Отмена</button>
+        <button type="button" class="btn btn-danger btn-sm" onclick="confirmResetPlan()">Да, сбросить</button>
+      </div>
+    </div>
+
+    <div style="margin-top: 8px;">
+      <span class="save-indicator" id="saveStatus">Готово к работе. Правки сохраняются на этом устройстве.</span>
+    </div>
+  </header>
+
+  <nav class="months-nav" id="monthsNav" aria-label="Выбор месяца"></nav>
+  <main id="monthContent"></main>
+</div>
+
+<!-- Модальное окно редактирования/создания задачи -->
+<div class="modal-backdrop" id="taskModal" onclick="closeModalOnBackdrop(event, 'taskModal')">
+  <div class="modal-window" role="dialog" aria-modal="true" aria-labelledby="taskModalHeader">
+    <div class="modal-header">
+      <h3 id="taskModalHeader">Детали задачи</h3>
+      <button type="button" class="modal-close" onclick="closeModal('taskModal')" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label for="editTaskTitle">Название задачи</label>
+        <input type="text" id="editTaskTitle" class="form-control">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="editTaskOwner">Ответственный</label>
+          <input type="text" id="editTaskOwner" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="editTaskStatus">Статус</label>
+          <select id="editTaskStatus" class="form-control">
+            <option value="planned">Запланировано</option>
+            <option value="progress">В работе</option>
+            <option value="done">Выполнено</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="editTaskDeadline">Срок / Контрольная точка</label>
+          <input type="text" id="editTaskDeadline" class="form-control">
+        </div>
+        <div class="form-group">
+          <label for="editTaskPriority">Приоритет</label>
+          <select id="editTaskPriority" class="form-control">
+            <option value="normal">Стандартный</option>
+            <option value="high">Высокий приоритет</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="editTaskDetails">Подробное объяснение и пошаговый план действий</label>
+        <textarea id="editTaskDetails" class="form-control" rows="6"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="editTaskResult">Ожидаемый результат (KPI)</label>
+        <input type="text" id="editTaskResult" class="form-control">
+      </div>
+
+      <div class="inline-confirm-bar" id="deleteConfirmBar">
+        <span>Удалить эту задачу из плана выбранного месяца?</span>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn btn-sm" onclick="cancelDeleteTask()">Отмена</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="confirmDeleteTask()">Удалить</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-danger btn-sm" onclick="requestDeleteTask()">Удалить</button>
+      <div style="display: flex; gap: 8px; margin-left: auto;">
+        <button type="button" class="btn btn-sm" onclick="closeModal('taskModal')">Отмена</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="saveTaskDetails()">Сохранить</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Модальное окно подробного годового плана -->
+<div class="modal-backdrop" id="annualModal" onclick="closeModalOnBackdrop(event, 'annualModal')">
+  <div class="modal-window wide" role="dialog" aria-modal="true" aria-labelledby="annualModalTitle">
+    <div class="modal-header">
+      <h3 id="annualModalTitle">Полный годовой план ICON ACADEMY на 2027 год</h3>
+      <button type="button" class="modal-close" onclick="closeModal('annualModal')" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="modal-body" id="annualModalBody"></div>
+    <div class="modal-footer">
+      <span style="font-size: 13px; color: var(--text-muted);">Отображаются все актуальные правки</span>
+      <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('annualModal')">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Полные исходные данные плана ICON ACADEMY на 2027 год (12 месяцев, все блоки и задачи без сокращений)
+const DEFAULT_PLAN_DATA = [
+  {
+    id: "jan",
+    name: "Январь 2027",
+    shortName: "Январь",
+    focus: ["Pre-Foundation", "Курсы", "Квалификация"],
+    education: "18.01 — Старт работы Потока 1 (кураторы: Мирамир М., Дильшод М.). Подготовка расписаний, распределение преподавателей и запуск вводного учебного модуля.",
+    event: {
+      title: "Welcome Back & Vision Board Day",
+      time: "14:00–16:00",
+      place: "Аудитория / холл академии",
+      budget: "150 000 сум",
+      owner: "Организатор ивентов",
+      description: "Интерактив по постановке целей на 2027 год и настольные игры для сплочения студентов. Ресурсы: ватманы, маркеры, стикеры, чай."
+    },
+    tasks: [
+      {
+        id: "jan-1",
+        title: "Финализация программы Pre-Foundation",
+        owner: "Академический отдел",
+        status: "planned",
+        priority: "high",
+        deadline: "До 15 января",
+        details: "1. Проверить и утвердить учебные планы по английскому языку, математике и академическим навыкам.\n2. Сформировать график занятий и список преподавателей.\n3. Подготовить стартовые тесты для оценки уровня поступающих.",
+        result: "Утвержденная программа Pre-Foundation, полностью готовая к приему студентов."
+      },
+      {
+        id: "jan-2",
+        title: "Разработка и завершение новой презентации академии (Приоритет)",
+        owner: "Мисс Ширин / Маркетинг",
+        status: "planned",
+        priority: "high",
+        deadline: "До 25 января",
+        details: "1. Собрать актуальные цифры по выпускникам, программам OTHM (30%) и NCC (70%), а также Local Foundation.\n2. Оформить презентацию в едином деловом стиле академии.\n3. Подготовить две версии: для презентаций в школах и для встреч с родителями/партнерами.",
+        result: "Готовая мастер-презентация академии на русском и узбекском/английском языках."
+      },
+      {
+        id: "jan-3",
+        title: "Старт разработки нового сайта академии (Приоритет)",
+        owner: "Мусульманов Дильшод Эркинович",
+        status: "planned",
+        priority: "high",
+        deadline: "До 31 января",
+        details: "1. Составить техническое задание (ТЗ) и структуру страниц: Главная, Программы (OTHM, NCC, Pre-Foundation, Local), Поступление, Контакты.\n2. Утвердить прототип и дизайн-концепцию с руководством.\n3. Запустить этап верстки и подключения форм приема заявок.",
+        result: "Утвержденное ТЗ, готовый дизайн-макет и старт разработки нового сайта."
+      },
+      {
+        id: "jan-4",
+        title: "Запуск аналитической медиа-системы («считать всё»)",
+        owner: "Маркетинг / Аналитика",
+        status: "planned",
+        priority: "normal",
+        deadline: "До 20 января",
+        details: "1. Настроить сквозной учет всех обращений: звонки, заявки с сайта, соцсети, визиты в офис и рекомендации.\n2. Внедрить единую таблицу/CRM-воронку по каждому источнику трафика и стоимости лида.",
+        result: "Работающая система аналитики с ежедневным учетом заявок и конверсий."
+      },
+      {
+        id: "jan-5",
+        title: "Подготовка тиража раздаточных материалов и сувениров",
+        owner: "Административный отдел",
+        status: "planned",
+        priority: "normal",
+        deadline: "До 28 января",
+        details: "1. Заказать печать буклетов, флаеров и бланков заявлений.\n2. Подготовить брендированные блокноты, ручки и подарочные наборы для открытых уроков и встреч со школьниками.",
+        result: "Сформированный складской запас раздаточных материалов на 1-й квартал."
+      },
+      {
+        id: "jan-6",
+        title: "Организация олимпиады с российскими вузами и переговоры со словацкими партнерами",
+        owner: "Муллаев Мирамир Дильшодович",
+        status: "planned",
+        priority: "normal",
+        deadline: "До 31 января",
+        details: "1. Согласовать регламент, даты и призовой фонд совместной олимпиады с российскими вузами-партнерами.\n2. Провести финальные переговоры со словацкими партнерами: утвердить презентацию программы и график деловой поездки.",
+        result: "Подписанный план олимпиады и утвержденный график презентации/поездки по словацкому направлению."
+      }
+    ]
+  },
+  {
+    id: "feb",
+    name: "Февраль 2027",
+    shortName: "Февраль",
+    focus: ["Курсы", "Квалификация"],
+    education: "15.02 — Официальный старт приемной кампании (Поток 1). Интенсивная подготовка учебных групп к экзаменационным этапам OTHM (30%) и NCC (70%).",
+    event: {
+      title: "English Movie & Debate Club + презентация университета",
+      time: "15:00–17:00",
+      place: "Аудитория с проектором",
+      budget: "100 000 сум",
+      owner: "Организатор ивентов",
+      description: "Просмотр тематического видео на английском языке, командные дебаты и презентация возможностей поступления в зарубежный вуз. Ресурсы: проектор, колонки, чай и печенье."
+    },
+    tasks: [
+      {
+        id: "feb-1",
+        title: "Приоритетный набор новых студентов (Поток 1)",
+        owner: "Приемная комиссия / Все кураторы",
+        status: "planned",
+        priority: "high",
+        deadline: "С 15 февраля",
+        details: "1. Запустить активную обработку заявок, проведение консультаций и вступительных тестирований.\n2. Обеспечить ежедневный контроль воронки: заявка -> визит -> договор -> оплата.\n3. Провести серию дней открытых дверей для абитуриентов и родителей.",
+        result: "Выполнение плановых показателей по набору студентов в Поток 1."
+      },
+      {
+        id: "feb-2",
+        title: "Запуск системы скидок и мотивационных грантов",
+        owner: "Мусульманов Дильшод Эркинович",
+        status: "planned",
+        priority: "normal",
+        deadline: "До 10 февраля",
+        details: "1. Утвердить условия предоставления скидок: за раннюю оплату, высокие баллы IELTS/внутреннего теста, а также семейные и партнерские скидки.\n2. Оформить понятную памятку для менеджеров приемной комиссии.",
+        result: "Утвержденное положение о скидках, внедренное в работу приемной комиссии."
+      },
+      {
+        id: "feb-3",
+        title: "Формирование и проработка базы школ и учебных центров",
+        owner: "Мисс Ширин / Отдел развития",
+        status: "planned",
+        priority: "normal",
+        deadline: "До 25 февраля",
+        details: "1. Собрать контакты директоров и завучей ключевых школ, лицеев и языковых центров города.\n2. Составить график выездных презентаций академии и пробных тестирований на базе школ-партнеров.",
+        result: "Актуальная база из 30+ школ и учебных центров с назначенными датами встреч."
+      }
+    ]
+  },
+  {
+    id: "mar",
+    name: "Март 2027",
+    shortName: "Март",
+    focus: ["Квалификация", "Консалтинг", "Начало обучения"],
+    education: "10.03 — Старт регулярного обучения студентов Потока 1. Запуск занятий 4-й учебной группы. Контроль посещаемости и адаптации первокурсников.",
+    event: {
+      title: "Navruz Quiz & Talent Fair",
+      time: "14:00–16:30",
+      place: "Холл академии",
+      budget: "250 000 сум",
+      owner: "Организатор ивентов",
+      description: "Командная интеллектуальная викторина к празднику Навруз и ярмарка студенческих талантов. Ресурсы: ноутбук, проектор, печать грамот, сладкие призы."
+    },
+    tasks: [
+      {
+        id: "mar-1",
+        title: "Старт проработки направления «Консалтинг» (Приоритет)",
+        owner: "Шукуров Нурбек Туробович",
+        status: "planned",
+        priority: "high",
+        deadline: "До 31 марта",
+        details: "1. Определить линейку консалтинговых услуг академии (образовательный, карьерный, корпоративный консалтинг и сопровождение поступления).\n2. Рассчитать себестоимость, ценовую политику и описать портрет целевого клиента.",
+        result: "Концепция и продуктовая матрица консалтингового направления."
+      },
+      {
+        id: "mar-2",
+        title: "Аудит эффективности медиа-системы",
+        owner: "Маркетинг / Аналитика",
+        status: "planned",
+        priority: "normal",
+        deadline: "До 15 марта",
+        details: "1. Проанализировать статистику обращений за январь–февраль.\n2. Выявить каналы с самой низкой стоимостью привлеченного студента и отключить неэффективные площадки.",
+        result: "Аналитический отчет с перераспределением рекламного бюджета в пользу лучших каналов."
+      },
+      {
+        id: "mar-3",
+        title: "Запуск обучения 4-й группы и презентация Metropolitan University",
+        owner: "Академический отдел / Мирамир М.",
+        status: "planned",
+        priority: "normal",
+        deadline: "10–25 марта",
+        details: "1. Обеспечить полный методический запуск 4-й группы.\n2. Провести официальную презентацию программ Metropolitan University для студентов и абитуриентов с разбором требований к поступлению.",
+        result: "Успешный старт 4-й группы и сбор заявок от заинтересованных кандидатов в Metropolitan University."
+      },
+      {
+        id: "mar-4",
+        title: "Подготовка текущих студентов к поступлению в университеты",
+        owner: "Академический отдел / Кураторы",
+        status: "planned",
+        priority: "normal",
+        deadline: "В течение марта",
+        details: "1. Провести индивидуальные консультации по выбору зарубежных и партнерских вузов.\n2. Проверить готовность академических транскриптов, мотивационных писем и языковых сертификатов.",
+        result: "Персональные дорожные карты поступления для каждого выпускника текущего потока."
+      }
+    ]
+  },
+  {
+    id: "apr",
+    name: "Апрель 2027",
+    shortName: "Апрель",
+    focus: ["Консалтинг", "Спин-офф"],
+    education: "Продолжение планового обучения Потока 1. Проведение промежуточного контроля знаний (Mock-тесты и проверка курсовых работ по стандартам OTHM / NCC).",
+    event: {
+      title: "Mini Case Battle (Бизнес / IT) + презентация университета",
+      time: "14:00–16:30",
+      place: "Аудитория",
+      budget: "150 000 сум",
+      owner: "Организатор ивентов",
+      description: "Командное решение реального бизнес- или IT-кейса за 2 часа с публичной защитой перед жюри. Ресурсы: листы А4, ручки, печать сертификатов."
+    },
+    tasks: [
+      {
+        id: "apr-1",
+        title: "Финализация направления «Консалтинг» (Приоритет)",
+        owner: "Шукуров Нурбек Туробович",
+        status: "planned",
+        priority: "high",
+        deadline: "До 25 апреля",
+        details: "1. Утвердить договоры, регламент оказания услуг и презентационные материалы для клиентов.\n2. Провести первые пилотные консультации и запустить продажи услуг.",
+        result: "Полностью упакованное и запущенное в работу направление Консалтинга."
+      },
+      {
+        id: "apr-2",
+        title: "Планирование и проработка спин-офф проектов",
+        owner: "Руководство / Проектный офис",
+        status: "planned",
+        priority: "normal",
+        deadline: "До 30 апреля",
+        details: "1. Отобрать 2–3 перспективные инициативы на базе академии (интенсивы, языковые клубы, IT-лаборатория или корпоративные тренинги).\n2. Оценить бюджет и сроки запуска пилота.",
+        result: "Дорожная карта запуска спин-офф проектов на 2-е полугодие."
+      },
+      {
+        id: "apr-3",
+        title: "Подведение итогов Pre-Foundation и старт набора новых групп",
+        owner: "Академический отдел / Приемная комиссия",
+        status: "planned",
+        priority: "normal",
+        deadline: "До 30 апреля",
+        details: "1. Провести итоговое тестирование слушателей Pre-Foundation и оценить прогресс.\n2. Перевести успешных выпускников на основные программы и открыть набор в новые группы.",
+        result: "Отчет об успеваемости Pre-Foundation и открытый набор на следующий цикл."
+      }
+    ]
+  },
+  {
+    id: "may",
+    name: "Май 2027",
+    shortName: "Май",
+    focus: ["Курсы", "Квалификация"],
+    education: "10.05 — Старт 1-го семестра программы Local Foundation. Интенсивная предэкзаменационная подготовка групп OTHM и NCC к летней сессии.",
+    event: {
+      title: "Guest Speaker & Alumni Talk",
+      time: "15:00–16:30",
+      place: "Большая аудитория",
+      budget: "0 сум",
+      owner: "Организатор ивентов",
+      description: "Открытая встреча с приглашенным экспертом-практиком и выпускниками академии (формат Q&A о карьере и учебе за рубежом). Ресурсы: проектор, микрофон."
+    },
+    tasks: [
+      {
+        id: "may-1",
+        title: "Подготовка раздаточных материалов и промо к летнему набору",
+        owner: "Мисс Ширин / Маркетинг",
+        status: "planned",
+        priority: "normal",
+        deadline: "До 25 мая",
+        details: "1. Обновить дизайн буклетов, баннеров и рекламных креативов с акцентом на летний набор (старт 1 июля).\n2. Подготовить видеоотзывы студентов и кейсы поступления.",
+        result: "Полный комплект рекламных и печатных материалов к летней приемной кампании."
+      },
+      {
+        id: "may-2",
+        title: "Запуск 1-го семестра Local Foundation и контроль предэкзаменационной подготовки",
+        owner: "Академический отдел",
+        status: "planned",
+        priority: "normal",
+        deadline: "10–31 мая",
+        details: "1. Обеспечить бесперебойный старт занятий для групп Local Foundation с 10 мая.\n2. Провести генеральную репетицию экзаменов и проверку всех курсовых работ перед июньской сессией OTHM/NCC.",
+        result: "100% допуск студентов к летней экзаменационной сессии."
+      }
+    ]
+  },
+  {
+    id: "jun",
+    name: "Июнь 2027",
+    shortName: "Июнь",
+    focus: ["Университет", "Квалификация"],
+    education: "Официальное экзаменационное окно (летняя сессия OTHM / NCC). Прием работ, проведение экзаменов и параллельная подготовка аудиторий к летнему приему.",
+    event: {
+      title: "Exam Prep Marathon & Study Jam",
+      time: "11:00–14:00",
+      place: "Читальный зал / большая аудитория",
+      budget: "200 000 сум",
+      owner: "Организатор ивентов",
+      description: "Совместная подготовка к экзаменам с тьюторами, разбор сложных тем и кофе-брейк для поддержки студентов. Ресурсы: маркеры, флипчарт, вода, фрукты/снеки."
+    },
+    tasks: [
+      {
+        id: "jun-1",
+        title: "Утверждение Плана развития Университета (рубеж середины 2027 года)",
+        owner: "Руководство Академии",
+        status: "planned",
+        priority: "high",
+        deadline: "До 20 июня",
+        details: "1. Провести стратегическую сессию по итогам полугодия.\n2. Утвердить дорожную карту университетского направления: академические требования, партнерские квоты и план мероприятий на 2-е полугодие.",
+        result: "Утвержденный документ «План Университета на 2-е полугодие 2027»."
+      },
+      {
+        id: "jun-2",
+        title: "Активация скидочной системы и базы школ на летний набор",
+        owner: "Приемная комиссия / Мисс Ширин",
+        status: "planned",
+        priority: "normal",
+        deadline: "До 25 июня",
+        details: "1. Запустить рассылку и обзвон по собранной базе выпускников школ после получения ими аттестатов.\n2. Предложить специальные условия раннего бронирования мест на летний поток.",
+        result: "Сформированный пул абитуриентов, записанных на подачу документов с 1 июля."
+      },
+      {
+        id: "jun-3",
+        title: "Выборы нового президента академии (Студенческого совета)",
+        owner: "Организатор ивентов / Кураторы",
+        status: "planned",
+        priority: "normal",
+        deadline: "До 30 июня",
+        details: "1. Объявить прием заявок от кандидатов из числа активных студентов.\n2. Провести дебаты программ кандидатов и организовать прозрачное голосование.",
+        result: "Избранный президент студенческого самоуправления академии на новый учебный год."
+      }
+    ]
+  },
+  {
+    id: "jul",
+    name: "Июль 2027",
+    shortName: "Июль",
+    focus: ["Университет", "Курсы", "Квалификация"],
+    education: "01.07–15.07 — Прием и зачисление студентов Летнего набора (Набор 1). 17.07 — Старт летнего учебного периода (продлится до 17.09).",
+    event: {
+      title: "Summer Board Games & Mafia Cup",
+      time: "15:00–17:30",
+      place: "Холл / зона отдыха",
+      budget: "100 000 сум",
+      owner: "Организатор ивентов",
+      description: "Летний турнир по настольным играм и командной «Мафии» для знакомства новых и текущих студентов. Ресурсы: наборы настольных игр, вода, призы победителям."
+    },
+    tasks: [
+      {
+        id: "jul-1",
+        title: "Договоренности с местными университетами по поставке/обмену студентов",
+        owner: "Муллаев Мирамир Дильшодович",
+        status: "planned",
+        priority: "high",
+        deadline: "До 25 июля",
+        details: "1. Провести переговоры с приемными комиссиями и ректоратами местных вузов.\n2. Заключить соглашения о взаимном направлении студентов на подготовительные, языковые и квалификационные программы.",
+        result: "Подписанные партнерские соглашения с местными университетами."
+      },
+      {
+        id: "jul-2",
+        title: "Контроль медиа-системы по летнему набору",
+        owner: "Маркетинг / Аналитика",
+        status: "planned",
+        priority: "normal",
+        deadline: "Еженедельно в июле",
+        details: "1. Отслеживать конверсию заявок в период активного приема (01.07–15.07).\n2. Оперативно корректировать рекламные кампании для добора групп к старту учебы 17 июля.",
+        result: "Полная укомплектованность учебных групп летнего потока."
+      },
+      {
+        id: "jul-3",
+        title: "Реализация Плана университета",
+        owner: "Академический отдел",
+        status: "planned",
+        priority: "normal",
+        deadline: "До 31 июля",
+        details: "1. Выполнить июльские этапы дорожной карты университетского направления.\n2. Организовать сопровождение абитуриентов при подаче документов в вузы-партнеры.",
+        result: "Выполнение плановых показателей июля по университетскому треку."
+      }
+    ]
+  },
+  {
+    id: "aug",
+    name: "Август 2027",
+    shortName: "Август",
+    focus: ["Курсы", "Квалификация", "Спин-офф"],
+    education: "Продолжение летнего учебного периода (до 17.09). 09.08 — Старт 2-го семестра программы Local Foundation / Поток 2.",
+    event: {
+      title: "Open Mic & 3-Min Pitch Day",
+      time: "14:00–16:00",
+      place: "Аудитория / мини-сцена",
+      budget: "150 000 сум",
+      owner: "Организатор ивентов",
+      description: "Открытый микрофон, презентация студенческих идей за 3 минуты и практика публичных выступлений. Ресурсы: микрофон, колонка, таблички для жюри, сувениры."
+    },
+    tasks: [
+      {
+        id: "aug-1",
+        title: "Маркетинговая кампания под осенний поток",
+        owner: "Мисс Ширин / Маркетинг",
+        status: "planned",
+        priority: "high",
+        deadline: "С 1 августа",
+        details: "1. Запустить масштабную рекламную кампанию на осенний набор (старт 20 сентября).\n2. Использовать кейсы летних выпускников и новые партнерские программы с вузами.",
+        result: "Стабильный поток заявок на осенний учебный цикл."
+      },
+      {
+        id: "aug-2",
+        title: "Анализ воронки наборов OTHM (30%) и NCC (70%)",
+        owner: "Академический отдел / Аналитика",
+        status: "planned",
+        priority: "normal",
+        deadline: "До 20 августа",
+        details: "1. Сверить фактическое соотношение студентов на программах OTHM и NCC с целевой пропорцией 30% / 70%.\n2. Скорректировать акценты в консультациях приемной комиссии на осенний набор.",
+        result: "Аналитическая справка и корректировка плана приема по программам OTHM и NCC."
+      },
+      {
+        id: "aug-3",
+        title: "Развитие спин-офф проектов",
+        owner: "Проектный офис",
+        status: "planned",
+        priority: "normal",
+        deadline: "До 31 августа",
+        details: "1. Запустить пилотные потоки отобранных спин-офф направлений.\n2. Собрать первую обратную связь от участников и оценить экономику проектов.",
+        result: "Работающие пилотные спин-офф проекты с первыми показателями выручки/вовлеченности."
+      }
+    ]
+  },
+  {
+    id: "sep",
+    name: "Сентябрь 2027",
+    shortName: "Сентябрь",
+    focus: ["Квалификация", "Курсы", "Университет"],
+    education: "17.09 — Завершение летнего учебного периода и итоговая аттестация. 20.09 — Вступительная адаптационная неделя (Orientation Week) для Потока 2 (Local).",
+    event: {
+      title: "Orientation Quest (Вступительная неделя)",
+      time: "11:00–13:30",
+      place: "Вся территория академии",
+      budget: "250 000 сум",
+      owner: "Организатор ивентов",
+      description: "Командный квест-знакомство со структурой академии, правилами обучения, преподавателями и студенческим активом. Ресурсы: печать маршрутных листов, бейджи, приветственные наборы."
+    },
+    tasks: [
+      {
+        id: "sep-1",
+        title: "Пополнение раздаточных материалов и подарочного фонда",
+        owner: "Административный отдел",
+        status: "planned",
+        priority: "normal",
+        deadline: "До 10 сентября",
+        details: "1. Дозаказать тираж полиграфии, приветственных пакетов и брендированных сувениров к началу осеннего учебного года.",
+        result: "Полная обеспеченность вступительной недели и осеннего цикла материалами."
+      },
+      {
+        id: "sep-2",
+        title: "Обновление презентации академии под осенне-зимний цикл",
+        owner: "Мисс Ширин / Маркетинг",
+        status: "planned",
+        priority: "normal",
+        deadline: "До 15 сентября",
+        details: "1. Добавить в презентацию результаты летней сессии, новые партнерские вузы и обновленные условия обучения.",
+        result: "Актуальная презентация академии на осенне-зимний период 2027 года."
+      }
+    ]
+  },
+  {
+    id: "oct",
+    name: "Октябрь 2027",
+    shortName: "Октябрь",
+    focus: ["Консалтинг"],
+    education: "Активный учебный процесс 2-го семестра. Проведение плановых промежуточных тестов и рубежных срезов знаний по всем группам.",
+    event: {
+      title: "Students vs Teachers Trivia",
+      time: "15:00–17:00",
+      place: "Большая аудитория",
+      budget: "200 000 сум",
+      owner: "Организатор ивентов",
+      description: "Интеллектуальная битва между командами студентов и преподавателей для укрепления командного духа. Ресурсы: проектор, презентация с вопросами, кубок/призы."
+    },
+    tasks: [
+      {
+        id: "oct-1",
+        title: "Масштабирование консалтингового направления",
+        owner: "Шукуров Нурбек Туробович",
+        status: "planned",
+        priority: "high",
+        deadline: "До 31 октября",
+        details: "1. Расширить клиентскую базу консалтинга за счет B2B-партнеров и корпоративных клиентов.\n2. Стандартизировать процессы ведения проектов и привлечь дополнительных экспертов.",
+        result: "Рост числа консалтинговых договоров и выручки направления."
+      },
+      {
+        id: "oct-2",
+        title: "Оценка промежуточных результатов года",
+        owner: "Руководство / Кураторы направлений",
+        status: "planned",
+        priority: "normal",
+        deadline: "До 25 октября",
+        details: "1. Провести ревизию выполнения плана за 9 месяцев по всем 7 направлениям.\n2. Сформировать план корректирующих действий на ноябрь–декабрь.",
+        result: "Сводка выполнения KPI за 3 квартала с планом закрытия года."
+      }
+    ]
+  },
+  {
+    id: "nov",
+    name: "Ноябрь 2027",
+    shortName: "Ноябрь",
+    focus: ["Квалификация", "Университет"],
+    education: "Комплексная академическая подготовка групп к зимней международной экзаменационной сессии OTHM и NCC. Проверка готовности курсовых проектов.",
+    event: {
+      title: "CV, LinkedIn & Mock Interviews",
+      time: "14:00–16:30",
+      place: "Аудитория",
+      budget: "100 000 сум",
+      owner: "Организатор ивентов",
+      description: "Практикум по составлению резюме, оформлению профиля LinkedIn и тренировочные собеседования на английском языке. Ресурсы: распечатки шаблонов резюме, ручки."
+    },
+    tasks: [
+      {
+        id: "nov-1",
+        title: "Сбор годовой аналитики в Медиа-системе",
+        owner: "Маркетинг / Аналитика",
+        status: "planned",
+        priority: "normal",
+        deadline: "До 25 ноября",
+        details: "1. Выгрузить полную статистику по лидам, конверсиям, источникам трафика и эффективности рекламных кампаний за 2027 год.",
+        result: "Годовой аналитический дашборд медиа-системы."
+      },
+      {
+        id: "nov-2",
+        title: "Планирование наборов и расписаний на 2028 год",
+        owner: "Академический отдел / Приемная комиссия",
+        status: "planned",
+        priority: "high",
+        deadline: "До 30 ноября",
+        details: "1. Составить календарь наборов, экзаменационных окон OTHM/NCC и учебных потоков на 2028 год.\n2. Утвердить квоты приема и целевые показатели.",
+        result: "Проект календарного плана наборов и обучения на 2028 год."
+      }
+    ]
+  },
+  {
+    id: "dec",
+    name: "Декабрь 2027",
+    shortName: "Декабрь",
+    focus: ["Все 7 направлений"],
+    education: "Зимняя итоговая экзаменационная сессия OTHM / NCC, проведение зачетов и подведение академических итогов 2027 учебного года.",
+    event: {
+      title: "Year-End Awards & Secret Santa",
+      time: "15:00–17:30",
+      place: "Холл / большая аудитория",
+      budget: "300 000 сум",
+      owner: "Организатор ивентов",
+      description: "Торжественная церемония награждения лучших студентов и преподавателей года + новогодний обмен подарками. Ресурсы: печать дипломов, статуэтки/призы, праздничный фуршет."
+    },
+    tasks: [
+      {
+        id: "dec-1",
+        title: "Годовой отчет директору по всем 10 задачам и 7 направлениям",
+        owner: "Все руководители и кураторы",
+        status: "planned",
+        priority: "high",
+        deadline: "До 22 декабря",
+        details: "1. Консолидировать результаты работы по всем 10 задачам года и 7 направлениям (Pre-Foundation, Курсы, Квалификация OTHM/NCC, Консалтинг, Спин-офф, Университет, Студенческая жизнь).\n2. Подготовить итоговую презентацию с финансовыми и академическими показателями.",
+        result: "Защищенный итоговый годовой отчет перед директором академии."
+      },
+      {
+        id: "dec-2",
+        title: "Обновление программы Pre-Foundation на 2028 год",
+        owner: "Академический отдел",
+        status: "planned",
+        priority: "normal",
+        deadline: "До 28 декабря",
+        details: "1. Актуализировать учебные модули и методические пособия Pre-Foundation с учетом опыта 2027 года для запуска в январе 2028.",
+        result: "Обновленная программа Pre-Foundation на 2028 год."
+      }
+    ]
+  }
+];
+
+const STORAGE_KEY = "icon_academy_plan_2027_full_v1";
+let planData = loadPlanData();
+let currentMonthIndex = 0;
+let editingTaskContext = null;
+let lastCompletedTaskId = null;
+
+// Состояние canvas-частиц для конфетти и праздничных всплесков
+let canvasParticles = [];
+let canvasRafId = null;
+
+function isReducedMotionPreferred() {
+  return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+
+function isEconomyEffectsMode() {
+  const smallViewport = window.innerWidth < 640 || window.innerHeight < 520;
+  const lowCores = typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4;
+  return isReducedMotionPreferred() || smallViewport || lowCores;
+}
+
+function resizeEffectsCanvas() {
+  const canvas = document.getElementById("effectsCanvas");
+  if (!canvas) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+  canvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+}
+
+function spawnCanvasConfetti(originX, originY, count, mode) {
+  if (isReducedMotionPreferred()) return;
+  const economy = isEconomyEffectsMode();
+  const palette = ["#F55606", "#03108C", "#22C55E", "#FF8A3D", "#3B82F6", "#FBBF24"];
+  const total = economy ? Math.max(8, Math.round((count || 28) * 0.45)) : (count || 32);
+
+  for (let i = 0; i < total; i++) {
+    const angle = mode === "shower"
+      ? (Math.PI * 0.5 + (Math.random() - 0.5) * 0.9)
+      : ((Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.45);
+    const speed = mode === "shower"
+      ? (2.2 + Math.random() * 4.2)
+      : (2.8 + Math.random() * 6.5);
+
+    canvasParticles.push({
+      x: typeof originX === "number" ? originX : window.innerWidth * Math.random(),
+      y: typeof originY === "number" ? originY : (mode === "shower" ? -12 : window.innerHeight * 0.35),
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - (mode === "shower" ? 0 : 2.2),
+      size: 6 + Math.random() * 6,
+      rotation: Math.random() * Math.PI * 2,
+      vRot: (Math.random() - 0.5) * 0.24,
+      color: palette[i % palette.length],
+      alpha: 1,
+      decay: economy ? 0.022 : 0.014,
+      gravity: 0.14,
+      isCircle: Math.random() > 0.55
+    });
+  }
+
+  if (!canvasRafId) {
+    animateEffectsCanvas();
+  }
+}
+
+function animateEffectsCanvas() {
+  const canvas = document.getElementById("effectsCanvas");
+  if (!canvas) {
+    canvasRafId = null;
+    return;
+  }
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    canvasRafId = null;
+    return;
+  }
+
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+  const nextList = [];
+  for (let i = 0; i < canvasParticles.length; i++) {
+    const p = canvasParticles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += p.gravity;
+    p.vx *= 0.985;
+    p.rotation += p.vRot;
+    p.alpha -= p.decay;
+
+    if (p.alpha > 0.02 && p.y < window.innerHeight + 40) {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.alpha));
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rotation);
+      ctx.fillStyle = p.color;
+      if (p.isCircle) {
+        ctx.beginPath();
+        ctx.arc(0, 0, p.size * 0.52, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillRect(-p.size * 0.5, -p.size * 0.35, p.size, p.size * 0.7);
+      }
+      ctx.restore();
+      nextList.push(p);
+    }
+  }
+
+  canvasParticles = nextList;
+
+  if (canvasParticles.length > 0) {
+    canvasRafId = requestAnimationFrame(animateEffectsCanvas);
+  } else {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    canvasRafId = null;
+  }
+}
+
+function triggerDecemberFestiveEffect() {
+  if (isReducedMotionPreferred()) return;
+  const w = window.innerWidth;
+  const cols = isEconomyEffectsMode() ? [0.25, 0.75] : [0.2, 0.5, 0.8];
+  cols.forEach(function(ratio, idx) {
+    setTimeout(function() {
+      spawnCanvasConfetti(w * ratio, 16, 22, "shower");
+    }, idx * 140);
+  });
+}
+
+function attachRippleEffect(e) {
+  if (isReducedMotionPreferred()) return;
+  const btn = e.target.closest(".btn");
+  if (!btn || btn.disabled) return;
+  const rect = btn.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height) * 0.9;
+  const clientX = e.clientX || (rect.left + rect.width / 2);
+  const clientY = e.clientY || (rect.top + rect.height / 2);
+
+  const wave = document.createElement("span");
+  wave.className = "ripple-wave";
+  wave.style.width = size + "px";
+  wave.style.height = size + "px";
+  wave.style.left = (clientX - rect.left - size / 2) + "px";
+  wave.style.top = (clientY - rect.top - size / 2) + "px";
+
+  btn.appendChild(wave);
+  setTimeout(function() {
+    if (wave.parentNode) wave.parentNode.removeChild(wave);
+  }, 620);
+}
+
+function safeGetStorage(key) {
+  try {
+    return window.localStorage ? window.localStorage.getItem(key) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function safeSetStorage(key, val) {
+  try {
+    if (window.localStorage) {
+      window.localStorage.setItem(key, val);
+    }
+  } catch (e) {}
+}
+
+function loadPlanData() {
+  const saved = safeGetStorage(STORAGE_KEY);
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length === 12) {
+        return parsed;
+      }
+    } catch (e) {}
+  }
+  return JSON.parse(JSON.stringify(DEFAULT_PLAN_DATA));
+}
+
+function updateProgressBars() {
+  let yearTotal = 0;
+  let yearDone = 0;
+
+  for (let i = 0; i < planData.length; i++) {
+    const tasks = planData[i].tasks || [];
+    yearTotal += tasks.length;
+    for (let j = 0; j < tasks.length; j++) {
+      if (tasks[j].status === "done") yearDone++;
+    }
+  }
+
+  const monthTasks = (planData[currentMonthIndex] && planData[currentMonthIndex].tasks) || [];
+  const monthTotal = monthTasks.length;
+  let monthDone = 0;
+  for (let k = 0; k < monthTotal; k++) {
+    if (monthTasks[k].status === "done") monthDone++;
+  }
+
+  const yearPct = yearTotal > 0 ? Math.round((yearDone / yearTotal) * 100) : 0;
+  const monthPct = monthTotal > 0 ? Math.round((monthDone / monthTotal) * 100) : 0;
+
+  const summaryEl = document.getElementById("completionSummaryText");
+  const monthFill = document.getElementById("monthProgressFill");
+  const yearFill = document.getElementById("yearProgressFill");
+
+  if (summaryEl) {
+    summaryEl.textContent =
+      "Год: " + yearDone + "/" + yearTotal + " (" + yearPct + "%) · " +
+      planData[currentMonthIndex].shortName + ": " + monthDone + "/" + monthTotal + " (" + monthPct + "%)";
+  }
+  if (monthFill) monthFill.style.width = monthPct + "%";
+  if (yearFill) yearFill.style.width = yearPct + "%";
+}
+
+function updateScrollProgress() {
+  const bar = document.getElementById("scrollProgressBar");
+  if (!bar) return;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const ratio = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+  bar.style.width = ratio.toFixed(1) + "%";
+}
+
+function savePlanData(message, withBurst) {
+  safeSetStorage(STORAGE_KEY, JSON.stringify(planData));
+  updateProgressBars();
+
+  const statusEl = document.getElementById("saveStatus");
+  if (statusEl) {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, "0");
+    const mm = String(now.getMinutes()).padStart(2, "0");
+    statusEl.textContent = "✓ " + (message || "Сохранено") + " (" + hh + ":" + mm + ")";
+    statusEl.classList.remove("pulse-saved");
+    void statusEl.offsetWidth;
+    statusEl.classList.add("pulse-saved");
+    setTimeout(function() {
+      statusEl.classList.remove("pulse-saved");
+    }, 1250);
+  }
+
+  if (withBurst) {
+    spawnCanvasConfetti(window.innerWidth * 0.72, 110, 16, "burst");
+  }
+}
+
+function escapeHtml(str) {
+  if (!str) return "";
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderMonthsNav() {
+  const nav = document.getElementById("monthsNav");
+  nav.innerHTML = "";
+  let activeBtn = null;
+
+  for (let i = 0; i < planData.length; i++) {
+    (function(idx) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const isActive = idx === currentMonthIndex;
+      btn.className = "month-tab" + (isActive ? " active" : "");
+      btn.textContent = planData[idx].shortName;
+      btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+      btn.onclick = function() {
+        currentMonthIndex = idx;
+        renderMonthsNav();
+        renderCurrentMonth();
+      };
+      if (isActive) activeBtn = btn;
+      nav.appendChild(btn);
+    })(i);
+  }
+
+  if (activeBtn && typeof activeBtn.scrollIntoView === "function") {
+    activeBtn.scrollIntoView({
+      behavior: isReducedMotionPreferred() ? "auto" : "smooth",
+      inline: "center",
+      block: "nearest"
+    });
+  }
+}
+
+function getStatusLabel(status) {
+  if (status === "progress") return { text: "В работе", cls: "status-progress" };
+  if (status === "done") return { text: "Выполнено", cls: "status-done" };
+  return { text: "Запланировано", cls: "status-planned" };
+}
+
+function renderCurrentMonth() {
+  const month = planData[currentMonthIndex];
+  const container = document.getElementById("monthContent");
+
+  const focusBadgesHtml = month.focus.map(function(f) {
+    return '<span class="badge">' + escapeHtml(f) + '</span>';
+  }).join("");
+
+  const tasksHtml = month.tasks.map(function(task, tIndex) {
+    const st = getStatusLabel(task.status);
+    const priorityBadge = task.priority === "high"
+      ? '<span class="badge badge-priority"><span class="priority-dot"></span>Приоритет</span>'
+      : "";
+    const isDoneClass = task.status === "done" ? " is-done" : "";
+    const celebrateClass = task.id === lastCompletedTaskId ? " celebrate-done" : "";
+
+    return (
+      '<div class="task-card stagger-item' + isDoneClass + celebrateClass + '" style="--i:' + (tIndex + 2) + ';" onclick="openTaskModal(' + currentMonthIndex + ', ' + tIndex + ')" role="button" tabindex="0">' +
+        '<div class="task-top">' +
+          '<h4 class="task-title">' + escapeHtml(task.title) + '</h4>' +
+          '<span class="task-arrow">Открыть ▸</span>' +
+        '</div>' +
+        '<div class="task-bottom">' +
+          '<span class="status-pill ' + st.cls + '">' + st.text + '</span>' +
+          priorityBadge +
+          '<span>👤 ' + escapeHtml(task.owner) + '</span>' +
+          '<span>⏱ ' + escapeHtml(task.deadline) + '</span>' +
+        '</div>' +
+      '</div>'
+    );
+  }).join("");
+
+  lastCompletedTaskId = null;
+
+  container.innerHTML =
+    '<div class="month-card" id="swipeMonthCard">' +
+      '<div class="month-header">' +
+        '<div class="month-title-group">' +
+          '<h2>' + escapeHtml(month.name) + '</h2>' +
+          '<div class="focus-badges">' + focusBadgesHtml + '</div>' +
+        '</div>' +
+        '<div style="display: flex; gap: 8px;">' +
+          '<button type="button" class="btn btn-sm" onclick="prevMonth()" ' + (currentMonthIndex === 0 ? "disabled" : "") + '>← Назад</button>' +
+          '<button type="button" class="btn btn-sm" onclick="nextMonth()" ' + (currentMonthIndex === planData.length - 1 ? "disabled" : "") + '>Вперёд →</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="info-grid">' +
+        '<div class="info-box info-box-edu stagger-item" style="--i:0;">' +
+          '<div class="info-box-label">' +
+            '<span>🎓 Наборы, обучение и экзамены</span>' +
+            '<span style="font-weight: 400; font-size: 11px;">Редактируется</span>' +
+          '</div>' +
+          '<textarea class="editable-field" rows="3" onchange="updateMonthField(\'education\', this.value)">' + escapeHtml(month.education) + '</textarea>' +
+        '</div>' +
+
+        '<div class="info-box info-box-event stagger-item" style="--i:1;">' +
+          '<div class="info-box-label">' +
+            '<span>🎉 Ивент месяца</span>' +
+            '<span style="font-weight: 400; font-size: 11px;">Редактируется</span>' +
+          '</div>' +
+          '<input type="text" class="editable-field" style="font-weight: 600; margin-bottom: 6px;" value="' + escapeHtml(month.event.title) + '" onchange="updateEventField(\'title\', this.value)">' +
+          '<textarea class="editable-field" rows="2" onchange="updateEventField(\'description\', this.value)">' + escapeHtml(month.event.description) + '</textarea>' +
+          '<div class="event-meta">' +
+            '<span>🕒 ' + escapeHtml(month.event.time) + '</span>' +
+            '<span>📍 ' + escapeHtml(month.event.place) + '</span>' +
+            '<span>💰 ' + escapeHtml(month.event.budget) + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="tasks-header">' +
+        '<h3>Ключевые задачи месяца (' + month.tasks.length + ')</h3>' +
+        '<button type="button" class="btn btn-accent btn-sm" onclick="addNewTask()">+ Добавить задачу</button>' +
+      '</div>' +
+      '<p class="hint-text">Нажмите на карточку задачи, чтобы прочитать подробное объяснение или отредактировать её.</p>' +
+
+      '<div class="tasks-list">' +
+        (tasksHtml || '<p style="color: var(--text-muted); font-size: 14px;">В этом месяце пока нет задач.</p>') +
+      '</div>' +
+    '</div>';
+
+  attachMonthSwipeHandlers();
+  updateProgressBars();
+  updateScrollProgress();
+
+  // Праздничный спецэффект при открытии декабря с Year-End Awards
+  if (month.id === "dec") {
+    triggerDecemberFestiveEffect();
+  }
+}
+
+// Свайп влево/вправо по карточке месяца без перехвата скролла и текстовых полей
+function attachMonthSwipeHandlers() {
+  const card = document.getElementById("swipeMonthCard");
+  if (!card) return;
+  let startX = 0;
+  let startY = 0;
+  let ignoreSwipe = false;
+
+  card.addEventListener("touchstart", function(e) {
+    if (!e.touches || e.touches.length !== 1) return;
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+    ignoreSwipe = (tag === "textarea" || tag === "input" || tag === "select");
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+
+  card.addEventListener("touchend", function(e) {
+    if (ignoreSwipe || !e.changedTouches || e.changedTouches.length !== 1) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0 && currentMonthIndex < planData.length - 1) {
+        nextMonth();
+      } else if (dx > 0 && currentMonthIndex > 0) {
+        prevMonth();
+      }
+    }
+  }, { passive: true });
+}
+
+function updateMonthField(field, value) {
+  planData[currentMonthIndex][field] = value;
+  savePlanData("Текст обновлен", false);
+}
+
+function updateEventField(field, value) {
+  planData[currentMonthIndex].event[field] = value;
+  savePlanData("Ивент обновлен", false);
+}
+
+function prevMonth() {
+  if (currentMonthIndex > 0) {
+    currentMonthIndex--;
+    renderMonthsNav();
+    renderCurrentMonth();
+  }
+}
+
+function nextMonth() {
+  if (currentMonthIndex < planData.length - 1) {
+    currentMonthIndex++;
+    renderMonthsNav();
+    renderCurrentMonth();
+  }
+}
+
+function openTaskModal(monthIndex, taskIndex) {
+  editingTaskContext = { monthIndex: monthIndex, taskIndex: taskIndex };
+  const task = planData[monthIndex].tasks[taskIndex];
+  document.getElementById("taskModalHeader").textContent = planData[monthIndex].shortName + ": задача";
+  document.getElementById("editTaskTitle").value = task.title;
+  document.getElementById("editTaskOwner").value = task.owner;
+  document.getElementById("editTaskStatus").value = task.status;
+  document.getElementById("editTaskDeadline").value = task.deadline;
+  document.getElementById("editTaskPriority").value = task.priority || "normal";
+  document.getElementById("editTaskDetails").value = task.details;
+  document.getElementById("editTaskResult").value = task.result || "";
+  document.getElementById("deleteConfirmBar").classList.remove("visible");
+  document.getElementById("taskModal").classList.add("open");
+}
+
+function saveTaskDetails() {
+  if (!editingTaskContext) return;
+  const mIdx = editingTaskContext.monthIndex;
+  const tIdx = editingTaskContext.taskIndex;
+  const task = planData[mIdx].tasks[tIdx];
+
+  const prevStatus = task.status;
+  const nextStatus = document.getElementById("editTaskStatus").value;
+
+  task.title = document.getElementById("editTaskTitle").value.trim() || "Без названия";
+  task.owner = document.getElementById("editTaskOwner").value.trim() || "Не назначен";
+  task.status = nextStatus;
+  task.deadline = document.getElementById("editTaskDeadline").value.trim() || "В течение месяца";
+  task.priority = document.getElementById("editTaskPriority").value;
+  task.details = document.getElementById("editTaskDetails").value.trim();
+  task.result = document.getElementById("editTaskResult").value.trim();
+
+  const becameDone = nextStatus === "done" && prevStatus !== "done";
+  if (becameDone) {
+    lastCompletedTaskId = task.id;
+    spawnCanvasConfetti(window.innerWidth * 0.5, window.innerHeight * 0.42, 34, "burst");
+  }
+
+  savePlanData(becameDone ? "Задача выполнена! 🎉" : "Задача сохранена", false);
+  closeModal("taskModal");
+  renderCurrentMonth();
+}
+
+function addNewTask() {
+  const month = planData[currentMonthIndex];
+  month.tasks.push({
+    id: "task-" + Date.now(),
+    title: "Новая задача",
+    owner: "Ответственный не указан",
+    status: "planned",
+    priority: "normal",
+    deadline: "До конца месяца",
+    details: "1. Первый шаг выполнения.\n2. Второй шаг выполнения.",
+    result: "Ожидаемый результат"
+  });
+  savePlanData("Добавлена новая задача", false);
+  renderCurrentMonth();
+  openTaskModal(currentMonthIndex, month.tasks.length - 1);
+}
+
+function requestDeleteTask() {
+  document.getElementById("deleteConfirmBar").classList.add("visible");
+}
+
+function cancelDeleteTask() {
+  document.getElementById("deleteConfirmBar").classList.remove("visible");
+}
+
+function confirmDeleteTask() {
+  if (!editingTaskContext) return;
+  const mIdx = editingTaskContext.monthIndex;
+  const tIdx = editingTaskContext.taskIndex;
+  planData[mIdx].tasks.splice(tIdx, 1);
+  savePlanData("Задача удалена", false);
+  closeModal("taskModal");
+  renderCurrentMonth();
+}
+
+function openAnnualModal() {
+  const body = document.getElementById("annualModalBody");
+  let totalTasks = 0;
+  let doneTasks = 0;
+  let totalBudget = 0;
+
+  for (let i = 0; i < planData.length; i++) {
+    const m = planData[i];
+    totalTasks += m.tasks.length;
+    for (let j = 0; j < m.tasks.length; j++) {
+      if (m.tasks[j].status === "done") doneTasks++;
+    }
+    const num = parseInt((m.event.budget || "0").replace(/\D/g, ""), 10);
+    if (!isNaN(num)) totalBudget += num;
+  }
+
+  const summaryHtml =
+    '<div class="annual-summary-cards">' +
+      '<div class="summary-stat stagger-item" style="--i:0;">' +
+        '<div class="summary-stat-value">12 месяцев</div>' +
+        '<div class="summary-stat-label">4 потока обучения + 2 сессии OTHM / NCC</div>' +
+      '</div>' +
+      '<div class="summary-stat stagger-item" style="--i:1;">' +
+        '<div class="summary-stat-value">' + totalTasks + ' задач</div>' +
+        '<div class="summary-stat-label">Выполнено: ' + doneTasks + ' из ' + totalTasks + '</div>' +
+      '</div>' +
+      '<div class="summary-stat accent-stat stagger-item" style="--i:2;">' +
+        '<div class="summary-stat-value">' + totalBudget.toLocaleString("ru-RU") + ' сум</div>' +
+        '<div class="summary-stat-label">Общий бюджет ивентов</div>' +
+      '</div>' +
+    '</div>';
+
+  const monthsListHtml = planData.map(function(m, idx) {
+    const tasksLi = m.tasks.map(function(t) {
+      const st = getStatusLabel(t.status);
+      return '<li><strong>' + escapeHtml(t.title) + '</strong> — <em>' + escapeHtml(t.owner) + '</em> (' + st.text + ')</li>';
+    }).join("");
+
+    return (
+      '<div class="annual-month-block stagger-item" style="--i:' + (idx + 3) + ';">' +
+        '<div class="annual-month-header">' +
+          '<span class="annual-month-title">' + escapeHtml(m.name) + '</span>' +
+          '<button type="button" class="btn btn-sm" onclick="jumpToMonth(' + idx + ')">Перейти →</button>' +
+        '</div>' +
+        '<div style="font-size: 14px; margin-bottom: 6px;"><strong>Учёба и наборы:</strong> ' + escapeHtml(m.education) + '</div>' +
+        '<div style="font-size: 14px; margin-bottom: 6px;"><strong>Ивент:</strong> ' + escapeHtml(m.event.title) + ' (' + escapeHtml(m.event.time) + ', ' + escapeHtml(m.event.budget) + ')</div>' +
+        '<div style="font-size: 14px;"><strong>Задачи:</strong></div>' +
+        '<ul class="annual-list">' + tasksLi + '</ul>' +
+      '</div>'
+    );
+  }).join("");
+
+  body.innerHTML = summaryHtml + monthsListHtml;
+  document.getElementById("annualModal").classList.add("open");
+}
+
+function jumpToMonth(idx) {
+  currentMonthIndex = idx;
+  closeModal("annualModal");
+  renderMonthsNav();
+  renderCurrentMonth();
+}
+
+function closeModal(id) {
+  const modal = document.getElementById(id);
+  if (modal) modal.classList.remove("open");
+  if (id === "taskModal") {
+    editingTaskContext = null;
+    const delBar = document.getElementById("deleteConfirmBar");
+    if (delBar) delBar.classList.remove("visible");
+  }
+}
+
+function closeModalOnBackdrop(event, id) {
+  if (event.target.id === id) {
+    closeModal(id);
+  }
+}
+
+function requestResetPlan() {
+  document.getElementById("resetConfirmBar").classList.add("visible");
+}
+
+function cancelResetPlan() {
+  document.getElementById("resetConfirmBar").classList.remove("visible");
+}
+
+function confirmResetPlan() {
+  planData = JSON.parse(JSON.stringify(DEFAULT_PLAN_DATA));
+  document.getElementById("resetConfirmBar").classList.remove("visible");
+  savePlanData("Исходный план восстановлен", false);
+  renderMonthsNav();
+  renderCurrentMonth();
+}
+
+// Экспорт HTML-файла с зашитыми актуальными данными DEFAULT_PLAN_DATA
+function downloadHtmlFile() {
+  try {
+    const serializedData = JSON.stringify(planData, null, 2);
+    let docHtml = document.documentElement.outerHTML;
+    docHtml = docHtml.replace(
+      /const DEFAULT_PLAN_DATA = \[[\s\S]*?\];/,
+      "const DEFAULT_PLAN_DATA = " + serializedData + ";"
+    );
+    const fullContent = "<!DOCTYPE html>\n" + docHtml;
+    const blob = new Blob([fullContent], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "План_ICON_ACADEMY_2027.html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    savePlanData("Файл сохранён", true);
+  } catch (e) {
+    savePlanData("Ошибка при сохранении файла", false);
+  }
+}
+
+document.addEventListener("pointerdown", attachRippleEffect, { passive: true });
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
+window.addEventListener("resize", function() {
+  updateScrollProgress();
+  resizeEffectsCanvas();
+}, { passive: true });
+
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape") {
+    closeModal("taskModal");
+    closeModal("annualModal");
+    cancelResetPlan();
+  }
+});
+
+resizeEffectsCanvas();
+renderMonthsNav();
+renderCurrentMonth();
+</script>
+</body>
+</html>
